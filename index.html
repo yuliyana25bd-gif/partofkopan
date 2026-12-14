@@ -1,4 +1,15 @@
 <!DOCTYPE html>
+<!--
+ ✏️ PANDUAN EDIT — cari tanda "✏️" untuk bagian yang bisa kamu ubah:
+- Link (form, peta, sosial media) ........ blok CONFIG di bagian script paling bawah
+- Nama + HARGA menu ...................... const M={...} (harga dalam ribuan, 15 = Rp 15.000)
+- Teks halaman ........................... langsung di HTML (hero, paket, testimoni, jam buka)
+- Gambar ................................. folder assets/ + daftar IMG (ganti nama file di IMG)
+ Kunci foto: i1-i3 lontong | i4 es teh lemon | i5/i20 teh tarik | i6/i21 es kopi susu | i7 mie goreng angkat garpu
+   i8 bubur mini | i9 kopi splash | i10 mie goreng 20K | i11 mie celup | i12 bubur samping | i13 mie kuah | i14 mie goreng
+   i15 mie kuah udang | i16 lontong pecal | i17 nasi lemak | i18 mie kuah kacang | i19 es teh | i22 es coklat | i23 es lychee
+   i24 kopi hitam | i25 bubur flat | i26 pisang goreng | i27 pulut | i28 kolak | i29 lempeng | i30 roti bakar | qr_* kode QR
+-->
 <html lang="id"><head><meta charset="utf-8">
 <title>Part of Kopan</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -26,7 +37,7 @@ section{padding:64px 5vw;position:relative}
 /* header */
 header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 4vw;pointer-events:none}header>*{pointer-events:auto}
 .logo{background:var(--em);color:var(--gold);font:900 1.6rem var(--serif);letter-spacing:-.03em;padding:2px 16px 6px;border-radius:12px;border:2px solid var(--gold);box-shadow:3px 3px 0 var(--gold)}
-nav{display:flex;gap:2px;padding:5px;background:var(--em);border-radius:12px;box-shadow:var(--hs) ;border:2px solid var(--em)}
+nav{display:flex;gap:2px;padding:5px;background:var(--em);border-radius:12px;box-shadow:var(--hs);border:2px solid var(--em)}
 nav button{padding:8px 15px;border-radius:8px;background:none;color:#fff;font-weight:800;font-size:13px;transition:.2s}nav button:hover{background:#ffffff22}nav button.act{background:var(--sand);color:var(--em)}
 #cart{background:var(--gold);color:var(--em);border:2px solid var(--em);border-radius:12px;padding:8px 14px;font-weight:800;box-shadow:var(--hs)}#cart.b{animation:bump .4s}@keyframes bump{50%{transform:scale(1.25)}}
 .skip{display:none;background:var(--gold);color:var(--em);font-weight:800;padding:9px 18px;border-radius:10px;border:2px solid var(--em);box-shadow:var(--hs)}
@@ -72,25 +83,24 @@ body.w nav,body.w #cart{display:none}body.w .skip{display:block}
 #dr{position:fixed;z-index:40;top:0;bottom:0;right:0;width:min(360px,100%);background:var(--ivory);border-left:3px solid var(--em);padding:24px;display:flex;flex-direction:column;gap:10px;transform:translateX(105%);transition:.35s}#dr.o{transform:none}#dr ul{list-style:none;padding:0;flex:1;overflow:auto}#dr li{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--sage)}#dr li img{width:46px}#dr li span{flex:1;font-weight:800;font-size:13px}#dr li button{width:26px;height:26px;border-radius:6px;background:var(--sand);font-weight:800}
 /* contact */
 .chero{height:60vh;min-height:380px;display:grid;place-items:center;position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,var(--em) 0 40px,#2a4a2f 40px 80px)}.chero h1{font-size:clamp(4rem,18vw,13rem);color:var(--gold);font-weight:900;position:absolute;top:18%}
-.pola{background:#fff;display:flex;gap:4px;padding:12px 12px 38px;transform:rotate(-5deg);box-shadow:0 20px 40px #0006;position:relative;top:50px}.pola img{height:min(40vw,210px);width:auto}.chero .bt{position:absolute;left:5vw;bottom:24px}
-.qr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.qr div{background:var(--sage);border:2px solid var(--em);box-shadow:var(--hs);border-radius:16px;padding:18px;text-align:center;font-weight:800;color:#fff}.qr div:nth-child(2){background:var(--em)}.qr svg{width:100%;max-width:170px;background:#fff;padding:10px;border-radius:10px}
+.pola{display:flex;transform:rotate(-4deg);position:relative;top:40px;z-index:2}.pola img{height:min(46vw,300px);width:auto;filter:drop-shadow(0 24px 18px #0007)}.pola img+img{margin-left:-4vw;transform:rotate(6deg)}.chero .bt{position:absolute;left:5vw;bottom:24px}
+.qr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.qr a{display:block;text-decoration:none;transition:.2s;background:var(--sage);border:2px solid var(--em);box-shadow:var(--hs);border-radius:16px;padding:18px;text-align:center;font-weight:800;color:#fff}.qr a:hover,.qr a:focus-visible{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--gold)}.qr a:nth-child(2){background:var(--em)}.qr img{width:100%;max-width:190px;background:#fff;padding:8px;border-radius:10px;display:block;margin:8px auto}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:30px}.tag{display:inline-block;background:var(--gold);border:2px solid var(--em);font:900 1.4rem var(--serif);padding:2px 16px;border-radius:8px;margin-bottom:14px;box-shadow:3px 3px 0 var(--em)}
 .st{display:inline-block;padding:4px 14px;border-radius:99px;font-weight:800;font-size:13px;background:#c9d8c4;border:2px solid var(--em);margin-bottom:10px}.st.o:before{content:"● ";color:#2e9a47}.st.c:before{content:"● ";color:#c0392b}
 .map{height:200px;border-radius:14px;border:3px solid var(--em);position:relative;background:repeating-linear-gradient(45deg,#e6efe2 0 18px,#d6e4d0 18px 36px);margin-top:10px}.map span{position:absolute;font-size:2rem;animation:bob 2s infinite}
 details{background:#fff;border:2px solid var(--em);border-radius:12px;padding:12px 16px;margin-top:10px;box-shadow:3px 3px 0 var(--sage)}summary{font-weight:800;cursor:pointer}
-form{background:var(--em);border-radius:16px;padding:24px;display:grid;gap:12px;color:#fff;box-shadow:var(--hs)}input,textarea{width:100%;padding:12px;border-radius:10px;border:2px solid var(--em);font:inherit;color:var(--em);background:#fff}form .bt{width:fit-content}
+.fcard{background:var(--em);border-radius:16px;padding:28px;display:grid;gap:14px;color:#fff;box-shadow:var(--hs)}.fcard .bt{width:fit-content}input{width:100%;padding:12px;border-radius:10px;border:2px solid var(--em);font:inherit;color:var(--em);background:#fff}.mapf{width:100%;height:260px;border:3px solid var(--em);border-radius:14px;background:#e6efe2;display:block}
 /* footer */
 footer{background:var(--em);display:grid;grid-template-columns:.7fr 2fr;align-items:end;gap:20px;padding:50px 5vw 30px;border-top:6px solid var(--gold)}.fm{font-size:9rem;text-align:center;line-height:1}
 .fb{background:var(--sage);border:2px solid var(--gold);border-radius:20px;padding:26px;color:#fff;font-size:13px;box-shadow:6px 6px 0 var(--gold)}.fb h3{font-size:1.5rem}.fb .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0}.fb b{display:block;color:var(--em)}.fb a{display:block;text-decoration:none}.fb hr{border:0;border-top:1px solid #fff6;margin:10px 0}
 @media(max-width:860px){.hero,.bento,.story,.two,footer{grid-template-columns:1fr}.stats,.fb .cols{grid-template-columns:1fr 1fr}.row,.grid{grid-template-columns:1fr 1fr}.vals,.notes,.combo,.qr{grid-template-columns:1fr}.row{gap:50px 16px}.fm{display:none}.stamp{width:80px;height:80px}.big img.sp{display:none}.arch{max-width:360px;margin:auto}nav{order:3;width:100%;justify-content:center}header{flex-wrap:wrap;gap:8px}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.mres{flex-direction:column;text-align:center}.cats{gap:3vw}.cats i{width:76px;height:76px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
+/* welcome 3D */
 #welcome{height:100vh;min-height:580px;overflow:hidden;position:relative;background:#f1b08a}#welcome.on{display:block}#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .ttlb{position:absolute;z-index:3;left:50%;bottom:18px;translate:-50% 0;background:#8a5f38;color:#fff;border:3px solid var(--em);border-radius:8px;padding:4px 14px;font:900 clamp(11px,1.4vw,22px) var(--serif);box-shadow:3px 3px 0 var(--em);white-space:nowrap}@media(max-width:560px){.ttlb{display:none}}
 #orb{position:absolute;z-index:9;right:4vw;top:calc(70px + env(safe-area-inset-top,0px));width:64px;height:64px;border-radius:50%;background:#fff3;border:2px solid #fff8;font-size:2rem;backdrop-filter:blur(8px);transition:.3s;animation:bob 4s infinite}#orb:hover{transform:scale(1.15) rotate(20deg)}
 .l3{position:absolute;z-index:5;translate:-50% -100%;background:var(--em);color:var(--gold);font:800 13px var(--sans);padding:4px 14px;border-radius:99px;border:2px solid var(--gold);box-shadow:3px 3px 0 #0005;transition:background .2s,color .2s}.l3:hover,.l3:focus-visible{background:var(--gold);color:var(--em)}
-
 </style></head>
 <body class="w"><div id="cur"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="cp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs></svg>
@@ -98,64 +108,81 @@ footer{background:var(--em);display:grid;grid-template-columns:.7fr 2fr;align-it
 <nav aria-label="Menu utama"><button data-go="home">Home</button><button data-go="about">About</button><button data-go="product">Product</button><button data-go="contact">Contact</button></nav>
 <button id="cart" aria-label="Buka keranjang">🛍 <b id="cn">0</b></button><button class="skip" data-go="home">Skip to Home</button></header>
 <aside id="dr" aria-label="Keranjang"><h3>Keranjang</h3><ul id="dl"></ul><b id="dt"></b><button class="bt" id="ord">Pesan Sekarang</button><button class="bt d" id="dx">Tutup</button><p id="om" role="status"></p></aside>
-
 <main>
 <div class="page" id="welcome" data-t="dawn"><canvas id="gl" aria-label="Peta 3D Part of Kopan: kafe, buku menu, pondok cerita, kotak pos"></canvas><button id="orb" aria-label="Ganti waktu: pagi, siang, sore, malam">🌅</button><div class="ttlb">Part Of Kopan, Part Of You.</div></div>
-
 <div class="page" id="home">
-<section class="hero"><span class="dd" style="left:3%;top:140px">🫘</span><div><p class="hand">Selamat datang, kawan!</p><h1>A Taste of Melayu,<br>A Part of You.</h1>
+<section class="hero"><span class="dd" style="left:3%;top:140px">🫘</span><div><!-- ✏️ UBAH: teks hero Home -->
+<p class="hand">Selamat datang, kawan!</p><h1>A Taste of Melayu,<br>A Part of You.</h1>
 <p class="l">Menghadirkan cita rasa khas Melayu dengan kehangatan yang selalu dekat. Temukan sajian istimewa dan pengalaman rasa bersama Part of Kopan.</p>
 <button class="bt" data-go="product">Jelajahi Produk →</button>
+<!-- ✏️ UBAH: 3 kartu mini (foto lewat data-i, nama di teks) -->
 <div class="mini"><div><img data-i="i1" alt="">Lontong Sayur<u>Cek Disini</u></div><div><img data-i="i2" alt="">Lontong Kuah<u>Cek Disini</u></div><div><img data-i="i3" alt="">Lontong Pecal<u>Cek Disini</u></div></div></div>
-<div class="arch"><svg class="stamp" style="left:-30px;top:6%"></svg><img class="ph" data-i="i25" alt="Bubur Kopan"><span class="pr">15K</span><span class="dd" style="right:-20px;top:5%">🍃</span></div></section>
+<div class="arch"><svg class="stamp" viewBox="0 0 120 120" style="left:-30px;top:6%"></svg><img class="ph" data-i="i25" alt="Bubur Kopan"><span class="pr">15K</span><!-- ✏️ UBAH: harga di stempel bulat --><span class="dd" style="right:-20px;top:5%">🍃</span></div></section>
 <div class="mqr"><div id="m1"></div></div>
+<!-- ✏️ UBAH: angka statistik (data-n) dan labelnya -->
 <div class="stats"><div><b class="cnt" data-n="2">0</b><span>Cabang</span></div><div><b class="cnt" data-n="18">0</b><span>Menu</span></div><div><b class="cnt" data-n="13">0</b><span>Jam / hari</span></div><div><b class="cnt" data-n="100">0</b><span>% UMKM lokal</span></div></div>
 <section style="text-align:center"><p class="hand">From Us To You</p><h2 class="h2">Recommended For You</h2><p>We make these recommendations based on your recent orders and taste interests</p><div class="row" id="rec"></div></section>
 <section class="mood"><h2 class="h2">Lagi Mood Apa?</h2><p class="hand">Pilih waktumu, kami carikan temannya</p><div class="tabs" id="mt"></div><div class="mres" id="mr"></div></section>
-<section style="text-align:center"><h2 class="h2">Kata Mereka</h2><div class="notes"><div class="note"><p>“Bubur Kopannya manis legit, gula merahnya juara!”</p><small>— Nadia, Pekanbaru</small></div><div class="note"><p>“Teh tarik di sini bikin betah ngobrol sampai malam.”</p><small>— Rafi, Pekanbaru</small></div><div class="note"><p>“Mie gorengnya porsi pas, harga bersahabat.”</p><small>— Sari, Pekanbaru</small></div></div></section>
+<section style="text-align:center"><h2 class="h2">Kata Mereka</h2><!-- ✏️ UBAH: testimoni (contoh, ganti dengan ulasan asli) -->
+<div class="notes"><div class="note"><p>“Bubur Kopannya manis legit, gula merahnya juara!”</p><small>— Nadia, Pekanbaru</small></div><div class="note"><p>“Teh tarik di sini bikin betah ngobrol sampai malam.”</p><small>— Rafi, Pekanbaru</small></div><div class="note"><p>“Mie gorengnya porsi pas, harga bersahabat.”</p><small>— Sari, Pekanbaru</small></div></div></section>
 <div class="sk"></div>
 <section class="cta"><h2>Yuk, jadi bagian dari Kopan</h2><button class="bt" data-go="contact">Sapa Kami →</button></section>
 </div>
-
 <div class="page" id="about">
 <div class="big"><img class="sp" data-i="i9" alt=""><div><span class="o">ABOUT US</span> PART OF KOPAN <span class="o">ABOUT US</span></div><div>PART OF KOPAN <span class="o">ABOUT US</span> PART OF KOPAN</div></div>
 <div class="sk"></div>
 <section><h2 class="h2">Why Choose US</h2><p class="hand" style="text-align:center;font-size:2.2rem">Over Others?</p>
+<!-- ✏️ UBAH: tiga nilai unggulan -->
 <div class="vals"><div class="val"><i>01</i><h3>Resep Warisan</h3><p>Rasa akrab khas Melayu yang dimasak dengan sepenuh hati.</p></div><div class="val"><i>02</i><h3>Bahan Lokal</h3><p>Dekat dengan petani dan pelaku UMKM Pekanbaru.</p></div><div class="val"><i>03</i><h3>Harga Bersahabat</h3><p>Enak itu tidak harus mahal, mulai dari belasan ribu.</p></div></div>
+<!-- ✏️ UBAH: foto promo 20K -->
 <div class="bento"><div class="b1"><img data-i="i10" alt="Mie Goreng Spesial 20K"></div><div class="b2"><p>Usaha ini tumbuh dari kecintaan pada masakan Melayu dan semangat pelaku UMKM lokal untuk menyajikan makanan enak dengan harga bersahabat.</p></div><div class="b3"><p>Usaha lokal ini memadukan resep khas Melayu dengan sentuhan kuliner masa kini, menghadirkan rasa akrab dengan cara penyajian yang baru.</p></div></div></section>
 <div class="gal"><div id="gal"></div></div>
 <div class="quote">“Dari Jalan Kopan, Pekanbaru, kami menyajikan kopi dan hidangan khas Melayu dengan sentuhan modern. Karena Kopan bukan sekadar tempat, tapi bagian dari momen dan cerita kamu.”<br><small>– PartOfKopan –</small></div>
 <section><h2 class="h2" style="margin-bottom:24px">Jadi Bagian dari Cerita Kopan</h2>
 <div class="story"><div class="phone"><div><b>@partofkopan</b><p>Hello min, menu hari ini apa?</p><p class="me">Halo kak! Ada Bubur Kopan &amp; Es Kopi Susu Malaka 😊</p><p>Siap, otw ke Jl. Kopan!</p></div></div>
-<div class="t">Intip menu terbaru, suasana tempat, dan momen seru di Kopan setiap hari. Mulai dari kopi favorit, hidangan sarapan khas Melayu, sampai promo menarik, semuanya ada di Instagram kami lengkap dengan info harga dan jam buka. Follow @partofkopan biar nggak ketinggalan info dan promo!</div></div></section>
+<div class="t">Intip menu terbaru, suasana tempat, dan momen seru di Kopan setiap hari. Mulai dari kopi favorit, hidangan sarapan khas Melayu, sampai promo menarik, semuanya ada di Instagram kami lengkap dengan info harga dan jam buka. Follow <a href="https://www.instagram.com/partofkopan/" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:800">@partofkopan</a> biar nggak ketinggalan info dan promo!</div></div></section>
 </div>
-
 <div class="page" id="product">
 <div class="pbanner"><img data-i="i7" alt=""><img data-i="i21" alt=""></div>
 <div class="mqr g"><div id="m2"></div></div>
 <section class="bs"><span class="dd" style="left:4%;top:60px">🌿</span><h2 class="h2">Best Seller nya Part Of Kopan</h2>
 <div class="trio"><img data-i="i11" alt="Mie Celup Kopan"><img class="c" data-i="i12" alt="Bubur Kopan"><img data-i="i13" alt="Mie Kuah Udang"></div>
 <button class="bt" data-add="Bubur Kopan,10,i8">Pesan Sekarang</button>
+<!-- ✏️ UBAH: nama paket, harga, dan foto (data-i) -->
 <div class="combo"><div class="cb"><img data-i="i8" alt=""><span>Paket Pagi<b>Rp 22K</b>Bubur + Teh Tarik</span></div><div class="cb"><img data-i="i14" alt=""><span>Paket Siang<b>Rp 30K</b>Mie Goreng + Es Teh</span></div><div class="cb"><img data-i="i30" alt=""><span>Paket Santai<b>Rp 25K</b>Roti Bakar + Kopi</span></div></div></section>
 <div class="sk"></div>
 <section class="cat"><h2 class="h2">Our Category</h2><div class="cats" id="cats"></div></section>
 <section><div class="pol" id="pol"></div><div class="bar"><input id="q" placeholder="Cari menu…" aria-label="Cari menu"></div><div class="grid" id="grid"></div></section>
 </div>
-
 <div class="page" id="contact">
 <div class="chero"><h1>contact</h1><div class="pola"><img data-i="i22" alt=""><img data-i="i21" alt=""></div><button class="bt" data-go="contact">Hubungi Kami</button></div>
 <div class="mqr"><div id="m3"></div></div>
 <section><div class="qr" id="qr"></div></section>
-<section class="two"><div><span class="tag">Our working time</span><br><span class="st" id="os"></span><p>🗓 Buka setiap hari<br>🕘 09.00–22.00 WIB<br>📍 Jl. Kopan, Pekanbaru (Cabang 1)<br>📍 Jl. Soekarno Hatta, Pekanbaru (Cabang 2)</p><br><span class="tag">Location</span><div class="map"><span style="left:30%;top:35%">📍</span><span style="left:65%;top:55%;animation-delay:-1s">📍</span></div>
-<br><span class="tag">FAQ</span><details><summary>Apakah bisa pesan antar?</summary><p>Hubungi kami lewat Instagram @partofkopan untuk info pesan antar.</p></details><details><summary>Ada menu untuk rombongan?</summary><p>Ada, kirim pesan lewat formulir di samping.</p></details></div>
-<div><span class="tag">Contact us</span><form id="fb"><label>Nama<input required placeholder="Nama kamu"></label><label>Masukan<textarea rows="4" required placeholder="Tulis pendapat atau keluhanmu"></textarea></label><button class="bt" type="submit">Kirim</button><p id="ok" role="status"></p></form></div></section>
+<section class="two"><div><!-- ✏️ UBAH: jam buka & alamat cabang -->
+<span class="tag">Our working time</span><br><span class="st" id="os"></span><p>🗓 Buka setiap hari<br>🕘 09.00–22.00 WIB<br>📍 Jl. Kopan, Pekanbaru (Cabang 1)<br>📍 Jl. Soekarno Hatta, Pekanbaru (Cabang 2)</p><br><span class="tag">Location</span><div class="tabs" id="bt" style="justify-content:flex-start"></div><iframe id="mf" class="mapf" title="Peta lokasi Part of Kopan" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a class="bt" id="ml" target="_blank" rel="noopener" style="margin-top:12px">Buka di Google Maps →</a>
+<br><br><span class="tag">FAQ</span><details><summary>Apakah bisa pesan antar?</summary><p>Hubungi kami lewat Instagram <a href="https://www.instagram.com/partofkopan/" target="_blank" rel="noopener noreferrer" style="font-weight:800;text-decoration:underline">@partofkopan</a> untuk info pesan antar.</p></details><details><summary>Ada menu untuk rombongan?</summary><p>Ada, kirim pesan lewat formulir di samping.</p></details></div>
+<div><span class="tag">Contact us</span><div class="fcard"><h3>Bagikan Pendapatmu</h3><p>Ceritakan pengalamanmu di Part of Kopan. Kritik dan saran kamu sangat berarti buat kami.</p><a class="bt" id="fl" target="_blank" rel="noopener">Isi Formulir Feedback →</a></div></div></section>
 </div>
 </main>
 <template id="ft"><div class="sk"></div><footer><div class="fm">🧑‍🍳</div><div class="fb"><h3>Part Of Kopan, Part Of You</h3><p>Bukan sekadar kopi, tetapi bagian dari pengalaman, momen, dan cerita setiap pelanggan.</p>
-<div class="cols"><div><b>Explore</b><a href="#home">Home</a><a href="#about">About</a><a href="#product">Product</a></div><div><b>Our Menu</b><a>Makanan</a><a>Makanan Khas Melayu</a><a>Minuman</a></div><div><b>Find Us</b><a>Jl. Kopan, Pekanbaru (Cabang 1)</a><a>Jl. Soekarno Hatta, Pekanbaru (Cabang 2)</a></div><div><b>Follow Us</b><a>Instagram</a><a>TikTok</a><a>Facebook</a></div></div><hr><small>© 2026 PartOfKopan. All Rights Reserved.</small></div></footer></template>
-<script>const IMG={"i1":"assets/i1.webp","i2":"assets/i2.webp","i3":"assets/i3.webp","i4":"assets/i4.webp","i5":"assets/i5.webp","i6":"assets/i6.webp","i7":"assets/i7.webp","i8":"assets/i8.webp","i9":"assets/i9.webp","i10":"assets/i10.webp","i11":"assets/i11.webp","i12":"assets/i12.webp","i13":"assets/i13.webp","i14":"assets/i14.webp","i15":"assets/i15.webp","i16":"assets/i16.webp","i17":"assets/i17.webp","i18":"assets/i18.webp","i19":"assets/i19.webp","i20":"assets/i20.webp","i21":"assets/i21.webp","i22":"assets/i22.webp","i23":"assets/i23.webp","i24":"assets/i24.webp","i25":"assets/i25.webp","i26":"assets/i26.webp","i27":"assets/i27.webp","i28":"assets/i28.webp","i29":"assets/i29.webp","i30":"assets/i30.webp"};document.querySelectorAll("img[data-i]").forEach(i=>i.src=IMG[i.dataset.i]);</script>
+<div class="cols"><div><b>Explore</b><a href="#home">Home</a><a href="#about">About</a><a href="#product">Product</a></div><div><b>Our Menu</b><a>Makanan</a><a>Makanan Khas Melayu</a><a>Minuman</a></div><div><b>Find Us</b><a>Jl. Kopan, Pekanbaru (Cabang 1)</a><a>Jl. Soekarno Hatta, Pekanbaru (Cabang 2)</a></div><div><b>Follow Us</b><a href="https://www.instagram.com/partofkopan/" target="_blank" rel="noopener noreferrer">Instagram</a><a>TikTok</a><a>Facebook</a></div></div><hr><small>© 2026 PartOfKopan. All Rights Reserved.</small></div></footer></template>
+<script>/* ✏️ UBAH GAMBAR: ganti path file di sini (taruh file baru di folder assets/) */
+const IMG={"qr_ig":"assets/qr_ig.png","qr_tt":"assets/qr_tt.png","qr_fb":"assets/qr_fb.png","i1":"assets/i1.webp","i2":"assets/i2.webp","i3":"assets/i3.webp","i4":"assets/i4.webp","i5":"assets/i5.webp","i6":"assets/i6.webp","i7":"assets/i7.webp","i8":"assets/i8.webp","i9":"assets/i9.webp","i10":"assets/i10.webp","i11":"assets/i11.webp","i12":"assets/i12.webp","i13":"assets/i13.webp","i14":"assets/i14.webp","i15":"assets/i15.webp","i16":"assets/i16.webp","i17":"assets/i17.webp","i18":"assets/i18.webp","i19":"assets/i19.webp","i20":"assets/i20.webp","i21":"assets/i21.webp","i22":"assets/i22.webp","i23":"assets/i23.webp","i24":"assets/i24.webp","i25":"assets/i25.webp","i26":"assets/i26.webp","i27":"assets/i27.webp","i28":"assets/i28.webp","i29":"assets/i29.webp","i30":"assets/i30.webp"};document.querySelectorAll("img[data-i]").forEach(i=>i.src=IMG[i.dataset.i]);</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+/* ✏️ PENGATURAN UTAMA: ubah tautan di sini */
+const CONFIG={
+  form:'https://forms.gle/6ViNJhpYSrTW98Fs5', // ✏️ link Google Form feedback
+  branches:[ // ✏️ nama cabang, link Google Maps, dan link embed peta
+    {name:'Cabang 1 · Jl. Kopan',map:'https://maps.app.goo.gl/aLvTrCopnK9W4Mai9',embed:'https://maps.google.com/maps?q=Jl.+Kopan,+Pekanbaru&output=embed'},
+    {name:'Cabang 2 · Jl. Soekarno Hatta',map:'https://maps.app.goo.gl/WkjneD37iTe8hL2i9',embed:'https://maps.google.com/maps?q=Jl.+Soekarno+Hatta,+Pekanbaru&output=embed'}
+  ],
+  social:[ // ✏️ link tujuan kartu sosial media + gambar QR (kunci foto)
+    {name:'Instagram',img:'qr_ig',url:'https://www.instagram.com/partofkopan/'},
+    {name:'TikTok',img:'qr_tt',url:'https://q.me-qr.com/2hyp32xe'},
+    {name:'Facebook',img:'qr_fb',url:'https://q.me-qr.com/avgs37g6'}
+  ]
+};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],pages=['welcome','home','about','product','contact'];
 const im=(k,a='')=>`<img src="${IMG[k]}" alt="${a}">`;
 function go(p,push){const c=$('#cur');c.classList.remove('run');void c.offsetWidth;c.classList.add('run');setTimeout(()=>go0(p,push),330)}
@@ -166,12 +193,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b
 addEventListener('hashchange',()=>go(location.hash.slice(1),false));
 $$('.stamp').forEach(s=>s.innerHTML='<circle cx="60" cy="60" r="56" fill="#EBB938" stroke="#1E3923" stroke-width="3"/><text><textPath href="#cp">PART OF KOPAN • RASA MELAYU • PEKANBARU • </textPath></text><text x="60" y="70" text-anchor="middle" style="font-size:30px">☕</text>');
 ['m1','m2','m3'].forEach((id,i)=>$('#'+id).innerHTML=('<span>'+['★ SELAMAT DATANG ★ RASA MELAYU ★ ','★ BEST SELLER ★ ','★ BUKA 09.00–22.00 ★ PEKANBARU ★ '][i].repeat(20)+'</span>'));
+/* ✏️ UBAH: 5 kartu Recommended [foto, nama] */
 const R=[['i4','Es Teh Lemon Mint'],['i5','Teh Tarik'],['i6','Es Kopi Susu Malaka'],['i14','Mie Goreng'],['i8','Bubur Kopan']];
 $('#rec').innerHTML=R.map(r=>`<div class="rc">${im(r[0])}${r[1]}</div>`).join('');
+/* ✏️ UBAH: rekomendasi per waktu [Waktu, foto, nama, deskripsi] */
 const MO=[['Pagi','i25','Bubur Kopan','Hangat dan manis gula merah untuk memulai hari.'],['Siang','i14','Mie Goreng','Gurih dan bertenaga untuk makan siang.'],['Sore','i20','Teh Tarik','Teman santai menunggu senja.'],['Malam','i21','Es Kopi Susu Malaka','Lanjut ngobrol sampai larut.']];
 function mood(i){$('#mt').innerHTML=MO.map((m,j)=>`<button class="${i===j?'on':''}" data-m="${j}">${m[0]}</button>`).join('');const m=MO[i];$('#mr').innerHTML=`${im(m[1])}<div><h3>${m[2]}</h3><p>${m[3]}</p></div>`}
 $('#mt').onclick=e=>{const b=e.target.closest('[data-m]');if(b)mood(+b.dataset.m)};mood(0);
 $('#gal').innerHTML=['i4','i5','i6','i14','i15','i16','i17','i19','i20','i22','i26','i28'].map(k=>im(k)).join('').repeat(2);
+/* ✏️ UBAH MENU: ['Nama', HARGA_RIBUAN, 'kunci foto', 'BEST' (opsional)] */
 const M={Makanan:[['Mie Goreng',15,'i14','BEST'],['Mie Kuah Udang',20,'i15'],['Lontong Pecal Bengkalis',18,'i16'],['Nasi Lemak',17,'i17'],['Mie Kuah Kacang',20,'i18'],['Lontong Sayur Serundeng',18,'i13']],
 Minuman:[['Es Kopi Susu Malaka',18,'i21','BEST'],['Teh Tarik',12,'i20'],['Es Teh Lemon Mint',12,'i19'],['Kopi Hitam',10,'i24'],['Es Coklat',15,'i22'],['Es Lychee Mint',15,'i23']],
 Cemilan:[['Pisang Goreng Keju',12,'i26'],['Pulut Serunding',10,'i27'],['Kolak Pisang Ubi',12,'i28'],['Lempeng Sambal',10,'i29'],['Roti Bakar Coklat Keju',15,'i30','BEST'],['Bubur Kopan Mini',10,'i8']]};
@@ -184,18 +214,18 @@ const C={};function add(n,p,k){C[n]=C[n]||{p:+p,q:0,k};C[n].q++;draw();const c=$
 function draw(){const ks=Object.keys(C);$('#cn').textContent=ks.reduce((a,n)=>a+C[n].q,0);$('#dl').innerHTML=ks.length?ks.map(n=>`<li>${im(C[n].k)}<span>${n}<br>Rp ${C[n].p},000</span><button data-q="${n},-1">−</button>${C[n].q}<button data-q="${n},1">+</button></li>`).join(''):'<li>Keranjang masih kosong.</li>';$('#dt').textContent='Total: Rp '+ks.reduce((a,n)=>a+C[n].p*C[n].q,0)+',000'}
 $('#dl').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const[n,d]=b.dataset.q.split(',');C[n].q+=+d;if(C[n].q<1)delete C[n];draw()};
 $('#cart').onclick=()=>$('#dr').classList.add('o');$('#dx').onclick=()=>$('#dr').classList.remove('o');$('#ord').onclick=()=>$('#om').textContent=Object.keys(C).length?'Terima kasih! Pesananmu kami catat.':'Pilih menu dulu ya.';draw();
-const q=n=>{let s='';for(let i=0;i<121;i++){const x=i%11,y=(i/11)|0;if((x*7+y*13+n*5+x*y)%3==0||(x<3&&y<3)||(x>7&&y<3)||(x<3&&y>7))s+=`<rect x="${x*9}" y="${y*9}" width="9" height="9"/>`}return`<svg viewBox="0 0 99 99" role="img" aria-label="Contoh kode QR">${s}</svg>`};
-$('#qr').innerHTML=['Instagram','TikTok','Facebook'].map((n,i)=>`<div>${n}<br>${q(i)}<br><small>@partofkopan</small></div>`).join('');
+$('#qr').innerHTML=CONFIG.social.map(s=>`<a href="${s.url}" target="_blank" rel="noopener" aria-label="Buka ${s.name} Partof Kopan">${s.name}${im(s.img,'Kode QR '+s.name)}<small>@partofkopan · klik atau scan</small></a>`).join('');
 const h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Jakarta'}).format(new Date())%24,op=h>=9&&h<22;$('#os').className='st '+(op?'o':'c');$('#os').textContent=op?'Buka sekarang':'Tutup · buka lagi 09.00 WIB';
-$('#fb').onsubmit=e=>{e.preventDefault();$('#ok').textContent='Terima kasih! Masukanmu sudah kami terima.';e.target.reset()};
+function branch(i){const b=CONFIG.branches[i];$('#bt').innerHTML=CONFIG.branches.map((x,j)=>`<button class="${i===j?'on':''}" data-b="${j}">${x.name}</button>`).join('');$('#mf').src=b.embed;$('#ml').href=b.map}
+$('#bt').onclick=e=>{const b=e.target.closest('[data-b]');if(b)branch(+b.dataset.b)};branch(0);
+$('#fl').href=CONFIG.form;
 $$('#home,#about,#product,#contact').forEach(p=>p.append($('#ft').content.cloneNode(true)));
 const TH=['dawn','day','dusk','night'],OR=['🌅','☀️','🌇','🌙'];let ti=0;$('#orb').onclick=()=>{ti=(ti+1)%4;$('#welcome').dataset.t=TH[ti];$('#orb').textContent=OR[ti]};
-
 (function(){
 if(!window.THREE){$('#welcome').insertAdjacentHTML('beforeend','<p style="position:absolute;inset:40% 0 0;text-align:center;font-weight:800">Pemandangan 3D gagal dimuat. <button class="bt" data-go="home">Masuk ke Home</button></p>');return}
 const T=THREE,cvs=$('#gl'),WE=$('#welcome');
 const R=new T.WebGLRenderer({canvas:cvs,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;
-const S=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1,300),world=new T.Group();S.add(world);
+const S=new T.Scene(),cam=new T.PerspectiveCamera(42,1,1,300),world=new T.Group();S.add(world);
 S.background=new T.Color(0xf1b08a);S.fog=new T.Fog(0xf1b08a,55,150);
 const hemi=new T.HemisphereLight(0xffffff,0x3a5a3a,.8),sun=new T.DirectionalLight(0xffffff,1);sun.position.set(12,22,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-20,right:20,top:20,bottom:-20,far:80});S.add(hemi,sun);
 const M=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,flatShading:true,roughness:.9},o));
@@ -211,7 +241,8 @@ const cafe=new T.Group();cafe.position.set(-5,0,-3);world.add(cafe);
 mesh(Bx(7,4.5,5),M(0xf3e6c8),0,2.25,0,cafe);const rf=mesh(Co(5.6,2.8,4),M(0x1E3923),0,5.9,0,cafe);rf.rotation.y=Math.PI/4;rf.scale.set(1.1,1,.78);
 for(let i=0;i<6;i++)mesh(Bx(7/6,.2,1.7),M(i%2?0xffffff:0xEBB938),-3.5+7/12+i*7/6,3.3,3.1,cafe).rotation.x=.35;
 mesh(Bx(1.5,2.7,.2),M(0x8a5f38),0,1.35,2.55,cafe);
-const winM=M(0xbfe3ee,{emissive:0xffd77a,emissiveIntensity:0});[-2.3,2.3].forEach(x=>mesh(Bx(1.6,1.6,.2),winM,x,2.4,2.55,cafe));
+const winM=M(0xbfe3ee,{emissive:0xffd77a,emissiveIntensity:0});
+[-2.3,2.3].forEach(x=>mesh(Bx(1.6,1.6,.2),winM,x,2.4,2.55,cafe));
 mesh(Bx(.9,2.2,.9),M(0x7a3b2a),2.4,5.2,-1,cafe);
 const sc=document.createElement('canvas');sc.width=256;sc.height=80;const sx=sc.getContext('2d'),stx=new T.CanvasTexture(sc);
 const sign=()=>{sx.fillStyle='#1E3923';sx.fillRect(0,0,256,80);sx.strokeStyle='#EBB938';sx.lineWidth=6;sx.strokeRect(4,4,248,72);sx.fillStyle='#EBB938';sx.font='900 54px Fraunces,Georgia,serif';sx.textAlign='center';sx.textBaseline='middle';sx.fillText('kopan',128,44);stx.needsUpdate=true};sign();document.fonts&&document.fonts.ready.then(sign);
@@ -228,7 +259,8 @@ const hut=new T.Group();hut.position.set(7,0,-3);world.add(hut);mesh(Bx(4.2,3,3.
 const hr=mesh(Co(3.5,2.8,4),M(0xc79a4a),0,4.4,0,hut);hr.rotation.y=Math.PI/4;hr.scale.set(1.05,1,.95);mesh(Bx(1.2,2,.2),M(0x2a1a10),0,1,1.85,hut);
 const lan=new T.Group();lan.position.set(1.9,2.9,2);hut.add(lan);mesh(Cy(.02,.02,.8,4),M(0xd8d6be),0,-.4,0,lan);const lm=M(0xEBB938,{emissive:0xffcc55,emissiveIntensity:.6});mesh(new T.SphereGeometry(.3,10,8),lm,0,-.9,0,lan);
 /* mailbox */
-const mb=new T.Group();mb.position.set(8.2,0,4.2);world.add(mb);mesh(Bx(.3,2.2,.3),M(0x8a5f38),0,1.1,0,mb);mesh(Bx(1.2,.8,1.8),M(0x1E3923),0,2.5,0,mb);mesh(Cy(.6,.6,1.8,12),M(0x1E3923),0,2.9,0,mb).rotation.x=Math.PI/2;
+const mb=new T.Group();mb.position.set(8.2,0,4.2);world.add(mb);mesh(Bx(.3,2.2,.3),M(0x8a5f38),0,1.1,0,mb);
+mesh(Bx(1.2,.8,1.8),M(0x1E3923),0,2.5,0,mb);mesh(Cy(.6,.6,1.8,12),M(0x1E3923),0,2.9,0,mb).rotation.x=Math.PI/2;
 const fl=new T.Group();fl.position.set(.65,2.5,0);mb.add(fl);mesh(Bx(.08,.9,.08),M(0x1E3923),0,.45,0,fl);mesh(Bx(.06,.3,.6),M(0xEBB938),0,.8,.3,fl);
 const letter=mesh(Bx(.6,.05,.4),M(0xffffff),0,0,0);
 /* trees */
@@ -274,7 +306,8 @@ fp.rotation.z+=((hover===bk?Math.PI:0)-fp.rotation.z)*.08;
 lan.rotation.z=Math.sin(t/500)*(.15+(hover===hut?.25:0))+wf*.1;
 const u=(t/6500)%1;letter.visible=u<.97;letter.position.set((1-u)*(1-u)*P0.x+2*(1-u)*u*P1.x+u*u*P2.x,(1-u)*(1-u)*P0.y+2*(1-u)*u*P1.y+u*u*P2.y,(1-u)*(1-u)*P0.z+2*(1-u)*u*P1.z+u*u*P2.z);letter.rotation.set(t/300,t/250,0);
 fl.rotation.z+=(((hover===mb||u>.9)?0:-1.5)-fl.rotation.z)*.12;
-if(walk){const dv=walk.to.clone().sub(av.position),len=dv.length();if(len<.1){const pg=walk.pg;walk=null;setTimeout(()=>busy=0,1500);go(pg)}else{av.position.addScaledVector(dv.normalize(),Math.min(len,9*dt));av.rotation.y=Math.atan2(dv.x,dv.z);av.position.y=Math.abs(Math.sin(t/70))*.25}}else av.position.y=0;
+if(walk){const dv=walk.to.clone().sub(av.position),len=dv.length();if(len<.1){const pg=walk.pg;walk=null;setTimeout(()=>busy=0,1500);go(pg)}
+else{av.position.addScaledVector(dv.normalize(),Math.min(len,9*dt));av.rotation.y=Math.atan2(dv.x,dv.z);av.position.y=Math.abs(Math.sin(t/70))*.25}}else av.position.y=0;
 az+=(0-az)*0;const D=(cam.aspect<1?46:30)*zm,a=az+Math.sin(t/4000)*.08;cam.position.set(Math.sin(a)*Math.cos(el)*D,Math.sin(el)*D+1,Math.cos(a)*Math.cos(el)*D);cam.lookAt(0,1,0);cam.updateMatrixWorld();
 const W=innerWidth,H=innerHeight;L.forEach(l=>{pv.set(l.g.position.x,l.h+world.position.y,l.g.position.z).project(cam);l.b.style.left=(pv.x*.5+.5)*W+'px';l.b.style.top=(-pv.y*.5+.5)*H+'px'});
 R.render(S,cam)}
