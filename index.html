@@ -1,54 +1,36 @@
 <!DOCTYPE html>
 <!--
  ✏️ PANDUAN EDIT — cari tanda "✏️" untuk bagian yang bisa kamu ubah:
-- Link (form, peta, sosial media) ........ blok CONFIG di bagian script paling bawah
-- Nama + HARGA + DESKRIPSI menu .......... const M={...} (harga dalam ribuan, 18 = Rp 18.000)
-- Teks halaman ........................... langsung di HTML (hero, paket, testimoni, jam buka)
-- Gambar ................................. folder assets/ + daftar IMG (ganti nama file di IMG)
+  • Link (form, peta, sosial media) ........ blok CONFIG di bagian script paling bawah
+  • Nama + HARGA menu ...................... const M={...} (harga dalam ribuan, 15 = Rp 15.000)
+  • Teks halaman ........................... langsung di HTML (hero, paket, testimoni, jam buka)
+  • Gambar ................................. folder assets/ + daftar IMG (ganti nama file di IMG)
+ Kunci foto: i1-i3 lontong | i4 es teh lemon | i5/i20 teh tarik | i6/i21 es kopi susu | i7 mie goreng angkat garpu
+   i8 bubur mini | i9 kopi splash | i10 mie goreng 20K | i11 mie celup | i12 bubur samping | i13 mie kuah | i14 mie goreng
+   i15 mie kuah udang | i16 lontong pecal | i17 nasi lemak | i18 mie kuah kacang | i19 es teh | i22 es coklat | i23 es lychee
+   i24 kopi hitam | i25 bubur flat | i26 pisang goreng | i27 pulut | i28 kolak | i29 lempeng | i30 roti bakar | qr_* kode QR
 -->
 <html lang="id"><head><meta charset="utf-8">
 <title>Part of Kopan</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Plus+Jakarta+Sans:wght@400;600;800&family=Caveat:wght@600&display=swap">
 <style>
-:root{--ivory:#F4F6F0;--sage:#889B86;--em:#1B3B1E;--gold:#EBB938;--sand:#D8D6BE;--serif:'Fraunces',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--hand:'Caveat','Segoe Script',cursive;--hs:5px 5px 0 var(--em);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--ivory:#F7F9F6;--sage:#889B86;--em:#1E3923;--gold:#EBB938;--sand:#D8D6BE;--serif:'Fraunces',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--hand:'Caveat','Segoe Script',cursive;--hs:6px 8px 0 #1e392355;box-sizing:border-box;--hh:110px}
 *{box-sizing:inherit;margin:0}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{font:400 15px/1.6 var(--sans);color:var(--em);overflow-x:hidden;background:var(--ivory) radial-gradient(#1b3b1e12 1.2px,transparent 1.5px) 0 0/22px 22px}
+body{font:400 15px/1.6 var(--sans);color:var(--em);overflow-x:hidden;background:var(--ivory)}
 button{font:inherit;cursor:pointer;border:0;color:inherit}a{color:inherit}img{max-width:100%}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .page{display:none;min-height:100vh}.page.on{display:block;animation:in .5s ease}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
-h1,h2,h3{font-family:var(--serif);line-height:1.08}
-.hand{font:600 1.7rem var(--hand);color:#5c7a59}
-section{padding:60px 5vw;position:relative}
-.bt{display:inline-block;background:var(--sage);color:#fff;font-weight:800;padding:12px 28px;border:2px solid var(--em);border-radius:99px;box-shadow:4px 4px 0 var(--em);transition:.15s;text-decoration:none}
-.bt:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--em)}.bt.g{background:var(--gold);color:var(--em)}.bt.d{background:var(--em);color:#fff;box-shadow:4px 4px 0 var(--gold)}
-.h2{font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:900;text-align:center;margin-bottom:8px}
+h1,h2,h3{font-family:var(--serif);line-height:1.05}
+.hand{font:600 1.7rem var(--hand);color:#6d8a6a}
+section{padding:64px 5vw;position:relative}
+.bt{display:inline-block;background:var(--em);color:#fff;font-weight:800;padding:12px 28px;border-radius:99px;box-shadow:0 5px 0 #1e392355;transition:.2s;text-decoration:none}
+.bt:hover{transform:translateY(2px);box-shadow:0 3px 0 #1e392355}.bt.g{background:var(--gold);color:var(--em)}.bt.d{background:var(--em)}.bt.red{background:#d9262c;color:#fff}
+.h2{font-size:clamp(1.8rem,5vw,3rem);font-weight:900;text-align:center;margin-bottom:8px}
 .sk{height:18px;background:linear-gradient(45deg,var(--gold) 25%,#0000 25%) 0 0/18px 18px,linear-gradient(-45deg,var(--gold) 25%,#0000 25%) 0 0/18px 18px,var(--em)}
-.mqr{background:var(--em);color:#fff;font:900 1rem var(--serif);overflow:hidden;white-space:nowrap;padding:10px 0;border-block:2px solid var(--em);letter-spacing:.08em}.mqr div{display:inline-block;animation:mq 26s linear infinite}.mqr.g{background:var(--gold);color:var(--em)}
+.mqr{background:var(--em);color:var(--gold);font:900 1.1rem var(--serif);overflow:hidden;white-space:nowrap;padding:9px 0}.mqr div{display:inline-block;animation:mq 26s linear infinite}
 @keyframes mq{to{transform:translateX(-50%)}}
 .stamp{width:110px;height:110px;position:absolute;animation:rot 20s linear infinite;z-index:3}.stamp text{font:800 10.5px var(--sans);fill:var(--em);letter-spacing:.5px}
-@keyframes rot{to{transform:rotate(360deg)}}@keyframes fl{50%{transform:translateY(-14px) rotate(5deg)}}@keyframes bob{50%{transform:translateY(-8px)}}
-.dd{position:absolute;font-size:2.2rem;opacity:.55;animation:fl 6s infinite;pointer-events:none}
+@keyframes rot{to{transform:rotate(360deg)}}@keyframes
 
-/* header */
-header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 4vw;pointer-events:none}header>*{pointer-events:auto}
-.logo{background:var(--em);color:var(--gold);font:900 1.55rem var(--serif);letter-spacing:-.03em;padding:2px 16px 6px;border-radius:12px;border:2px solid var(--gold);box-shadow:3px 3px 0 var(--gold)}
-nav{display:flex;gap:4px;padding:6px 10px;background:#fff;border-radius:99px;box-shadow:0 4px 14px #0002;border:2px solid var(--em)}
-nav button{padding:7px 16px;border-radius:99px;background:var(--sage);color:#fff;font-weight:800;font-size:13px;transition:.2s}
-nav button:hover{filter:brightness(1.06)}
-nav button.act{background:var(--sand);color:var(--em);border:1.5px solid var(--em)}
-#cart{background:var(--gold);color:var(--em);border:2px solid var(--em);border-radius:99px;padding:8px 15px;font-weight:800;box-shadow:3px 3px 0 var(--em)}#cart.b{animation:bump .4s}@keyframes bump{50%{transform:scale(1.25)}}
-.skip{display:none;background:var(--gold);color:var(--em);font-weight:800;padding:9px 18px;border-radius:10px;border:2px solid var(--em);box-shadow:var(--hs)}
-body.w nav,body.w #cart{display:none}body.w .skip{display:block}
-#cur{position:fixed;inset:0;z-index:50;background:linear-gradient(90deg,var(--gold) 0 7%,var(--em) 7%);transform:translateX(-101%);pointer-events:none}#cur.run{animation:cur .8s ease-in-out}
-@keyframes cur{0%{transform:translateX(-101%)}40%,50%{transform:translateX(0)}100%{transform:translateX(101%)}}
-
-/* home - langsung mulai dari A Taste of Melayu */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:115px}
-.hero h1{font-size:clamp(2.2rem,5vw,4.1rem);font-weight:900;margin:6px 0 14px}.hero p.l{margin-bottom:20px;max-width:46ch;color:#395238}
-.mini{display:flex;gap:12px;margin-top:26px}.mini div{flex:1;background:#fff;border:2px solid var(--em);border-radius:14px;padding:8px;text-align:center;font-size:12px;font-weight:800;box-shadow:4px 4px 0 var(--sage);cursor:pointer;transition:.2s}.mini div:hover{transform:translateY(-3px)}.mini img{width:100%;display:block;border-radius:8px;margin-bottom:4px}.mini u{display:block;background:var(--sand);border-radius:6px;text-decoration:none;margin-top:6px;padding:3px 0}
-.arch{position:relative;aspect-ratio:.9;background:var(--sage);border:3px solid var(--em);border-radius:999px 999px 16px 16px;display:grid;place-items:center;box-shadow:10px 10px 0 var(--gold)}
-.arch:before{content:"";position:absolute;inset:12px;border:2px dashed #fff9;border-radius:999px 999px 8px 8px}.arch .ph{width:88%;position:relative;filter:drop-shadow(0 24px 20px #0005);animation:fl 6s infinite}
-.pr{position:absolute;right:-8px;bottom:12%;background:var(--gold);border:2px solid var(--em);border-radius:50%;width:84px;height:84px;display:grid;place-items:center;font:900 1.1rem var(--serif);transform:rotate(12deg);z-index:3}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);background
