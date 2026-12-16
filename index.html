@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
  ✏️ PANDUAN EDIT — cari tanda "✏️" untuk bagian yang bisa kamu ubah:
-  • Link (form, peta, sosial media) ........ blok CONFIG di bagian script paling bawah
-  • Nama + HARGA menu ...................... const M={...} (harga dalam ribuan, 15 = Rp 15.000)
-  • Teks halaman ........................... langsung di HTML (hero, paket, testimoni, jam buka)
-  • Gambar ................................. folder assets/ + daftar IMG (ganti nama file di IMG)
+  • Link (Sheets Web App, peta, sosial media) .. blok CONFIG di bagian script paling bawah
+  • Nama + HARGA menu .......................... const M={...} (harga dalam ribuan, 15 = Rp 15.000)
+  • Teks halaman ............................... langsung di HTML (hero, paket, testimoni, jam buka)
+  • Gambar ..................................... folder assets/ + daftar IMG (ganti nama file di IMG)
  Kunci foto: i1-i3 lontong | i4 es teh lemon | i5/i20 teh tarik | i6/i21 es kopi susu | i7 mie goreng angkat garpu
    i8 bubur mini | i9 kopi splash | i10 mie goreng 20K | i11 mie celup | i12 bubur samping | i13 mie kuah | i14 mie goreng
    i15 mie kuah udang | i16 lontong pecal | i17 nasi lemak | i18 mie kuah kacang | i19 es teh | i22 es coklat | i23 es lychee
@@ -27,6 +27,7 @@ h1,h2,h3{font-family:var(--serif);line-height:1.05}
 section{padding:64px 5vw;position:relative}
 .bt{display:inline-block;background:var(--em);color:#fff;font-weight:800;padding:12px 28px;border-radius:99px;box-shadow:0 5px 0 #1e392355;transition:.2s;text-decoration:none}
 .bt:hover{transform:translateY(2px);box-shadow:0 3px 0 #1e392355}.bt.g{background:var(--gold);color:var(--em)}.bt.d{background:var(--em)}.bt.red{background:#d9262c;color:#fff}
+.bt:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .h2{font-size:clamp(1.8rem,5vw,3rem);font-weight:900;text-align:center;margin-bottom:8px}
 .sk{height:18px;background:linear-gradient(45deg,var(--gold) 25%,#0000 25%) 0 0/18px 18px,linear-gradient(-45deg,var(--gold) 25%,#0000 25%) 0 0/18px 18px,var(--em)}
 .mqr{background:var(--em);color:var(--gold);font:900 1.1rem var(--serif);overflow:hidden;white-space:nowrap;padding:9px 0}.mqr div{display:inline-block;animation:mq 26s linear infinite}
@@ -92,7 +93,9 @@ body.w nav,body.w #cart{display:none}body.w .skip{display:block}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:30px}.tag{display:inline-block;background:var(--sage);color:var(--em);font:900 1.5rem var(--serif);padding:2px 16px;border-radius:10px;margin-bottom:14px;box-shadow:3px 4px 0 #1e392344}
 .st{display:inline-block;padding:4px 14px;border-radius:99px;font-weight:800;font-size:13px;background:#c9d8c4;margin-bottom:10px}.st.o:before{content:"● ";color:#2e9a47}.st.c:before{content:"● ";color:#c0392b}
 details{background:#fff;border-radius:14px;padding:12px 16px;margin-top:10px;box-shadow:0 4px 0 #1e392322}summary{font-weight:800;cursor:pointer}
-.fcard{background:#fff;border-radius:22px;padding:16px;box-shadow:var(--hs)}.fcard .bt{margin-top:14px;background:var(--sage)}.fw2{width:100%;overflow:hidden;border-radius:12px}.fw2 iframe{width:100%;height:750px;border:0;display:block}input{width:100%;padding:12px;border-radius:12px;border:0;font:inherit;color:var(--em);background:#fff;box-shadow:inset 0 0 0 2px #1e392333}
+.fcard{background:var(--em);border-radius:22px;padding:28px;display:grid;gap:14px;color:#fff;box-shadow:var(--hs)}.fcard .bt{width:fit-content;background:var(--gold);color:var(--em)}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:0;font:inherit;color:var(--em);background:#fff;box-shadow:inset 0 0 0 2px #1e392333}
+textarea{resize:vertical;min-height:95px}
 .mapf{width:100%;height:280px;border:8px solid var(--sage);border-radius:14px;background:#e6efe2;display:block}
 /* footer */
 footer{background:var(--em);display:grid;grid-template-columns:.7fr 2fr;align-items:end;gap:20px;padding:50px 5vw 30px}.fm{font-size:9rem;text-align:center;line-height:1}
@@ -167,12 +170,34 @@ footer{background:var(--em);display:grid;grid-template-columns:.7fr 2fr;align-it
 <section><h2 class="h2" style="margin-bottom:20px">Ikuti Sosial Media Kami</h2><div class="soc-grid" id="soc"></div></section>
 <!-- ✏️ UBAH: jam buka & alamat cabang -->
 <section><h2 class="h2">Lokasi Kami</h2><div class="lg" id="lg"></div></section>
-<section class="two"><div><span class="tag">Our working time</span><br><span class="st" id="os"></span><p>🗓 Buka setiap hari<br>🕘 09.00–22.00 WIB<br>📍 Jl. Kopan, Pekanbaru (Cabang 1)<br>📍 Jl. Soekarno Hatta, Pekanbaru (Cabang 2)</p><div style="margin-top:36px"><span class="tag">FAQ</span><details><summary>Apakah bisa pesan antar?</summary><p>Bisa, pesan lewat GoFood atau hubungi kami lewat Instagram @partofkopan.</p></details></div></div>
-<div><span class="tag">Contact us</span><div class="fcard"><div class="fw2"><iframe id="ff" title="Formulir Feedback Kopi Kopan" frameborder="0" marginheight="0" marginwidth="0">Memuat formulir...</iframe></div><a class="bt" id="fl" target="_blank" rel="noopener">Formulir tidak tampil? Buka di tab baru →</a></div></div></section>
+<section class="two">
+  <div>
+    <span class="tag">Our working time</span><br><span class="st" id="os"></span>
+    <p>🗓 Buka setiap hari<br>🕘 09.00–22.00 WIB<br>📍 Jl. Kopan, Pekanbaru (Cabang 1)<br>📍 Jl. Soekarno Hatta, Pekanbaru (Cabang 2)</p>
+    <div style="margin-top:36px"><span class="tag">FAQ</span><details><summary>Apakah bisa pesan antar?</summary><p>Bisa, pesan lewat GoFood atau hubungi kami lewat Instagram @partofkopan.</p></details></div>
+  </div>
+  <div>
+    <span class="tag">Contact us</span>
+    <form class="fcard" id="fb-form">
+      <h3>Bagikan Pendapatmu</h3>
+      <p>Ceritakan pengalamanmu di Part of Kopan. Pesanmu langsung masuk ke tim kami!</p>
+      <input type="text" id="fnama" placeholder="Nama kamu *" required>
+      <input type="text" id="fkontak" placeholder="No. WhatsApp / Instagram (opsional)">
+      <select id="fcabang" aria-label="Pilih Cabang">
+        <option value="Jl. Kopan (Cabang 1)">Cabang Jl. Kopan</option>
+        <option value="Jl. Soekarno Hatta (Cabang 2)">Cabang Jl. Soekarno Hatta</option>
+        <option value="Umum / Lainnya">Umum / Lainnya</option>
+      </select>
+      <textarea id="fpesan" placeholder="Tulis kritik, saran, atau pesanmu di sini... *" required></textarea>
+      <button type="submit" class="bt" id="fbtn">Kirim Pesan →</button>
+      <p id="fstatus" role="status" style="font-weight:800;font-size:13px;min-height:20px"></p>
+    </form>
+  </div>
+</section>
 </div>
 </main>
 <template id="ft"><div class="sk"></div><footer><div class="fm">🧑‍🍳</div><div class="fb"><h3>Part Of Kopan, Part Of You</h3><p>Bukan sekadar kopi, tetapi bagian dari pengalaman, momen, dan cerita setiap pelanggan.</p>
-<div class="cols"><div><b>Explore</b><a href="#home">Home</a><a href="#about">About</a><a href="#product">Product</a></div><div><b>Our Menu</b><a>Makanan</a><a>Makanan Khas Melayu</a><a>Minuman</a></div><div><b>Find Us</b><a>Jl. Kopan, Pekanbaru (Cabang 1)</a><a>Jl. Soekarno Hatta, Pekanbaru (Cabang 2)</a></div><div><b>Follow Us</b><a href="https://q.me-qr.com/p6a83zfh" target="_blank" rel="noopener">Instagram</a><a href="https://q.me-qr.com/2hyp32xe" target="_blank" rel="noopener">TikTok</a><a href="https://q.me-qr.com/avgs37g6" target="_blank" rel="noopener">Facebook</a></div></div><hr><small>© 2026 PartOfKopan. All Rights Reserved.</small></div></footer></template>
+<div class="cols"><div><b>Explore</b><a href="#home">Home</a><a href="#about">About</a><a href="#product">Product</a></div><div><b>Our Menu</b><a>Makanan</a><a>Makanan Khas Melayu</a><a>Minuman</a></div><div><b>Find Us</b><a>Jl. Kopan, Pekanbaru (Cabang 1)</a><a>Jl. Soekarno Hatta, Pekanbaru (Cabang 2)</a></div><div><b>Follow Us</b><a href="https://www.instagram.com/partofkopan/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@partof.kopan" target="_blank" rel="noopener">TikTok</a><a href="https://q.me-qr.com/avgs37g6" target="_blank" rel="noopener">Facebook</a></div></div><hr><small>© 2026 PartOfKopan. All Rights Reserved.</small></div></footer></template>
 <script>/* ✏️ UBAH GAMBAR: ganti path file di sini (taruh file baru di folder assets/) */
 const IMG={"i1":"assets/i1.webp","i2":"assets/i2.webp","i3":"assets/i3.webp","i4":"assets/i4.webp","i5":"assets/i5.webp","i6":"assets/i6.webp","i7":"assets/i7.webp","i8":"assets/i8.webp","i9":"assets/i9.webp","i10":"assets/i10.webp","i11":"assets/i11.webp","i12":"assets/i12.webp","i13":"assets/i13.webp","i14":"assets/i14.webp","i15":"assets/i15.webp","i16":"assets/i16.webp","i17":"assets/i17.webp","i18":"assets/i18.webp","i19":"assets/i19.webp","i20":"assets/i20.webp","i21":"assets/i21.webp","i22":"assets/i22.webp","i23":"assets/i23.webp","i24":"assets/i24.webp","i25":"assets/i25.webp","i26":"assets/i26.webp","i27":"assets/i27.webp","i28":"assets/i28.webp","i29":"assets/i29.webp","i30":"assets/i30.webp"};document.querySelectorAll("img[data-i]").forEach(i=>i.src=IMG[i.dataset.i]);</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -180,15 +205,14 @@ const IMG={"i1":"assets/i1.webp","i2":"assets/i2.webp","i3":"assets/i3.webp","i4
 /* ✏️ PENGATURAN UTAMA: ubah tautan di sini */
 const CONFIG={
   gofood:'https://gofood.co.id/pekanbaru/restaurant/kopi-kopan-1cca2e5b-ac72-4cea-b510-cf053cb65698?as=gmaps', // ✏️ link GoFood
-  form:'https://forms.gle/6ViNJhpYSrTW98Fs5', // ✏️ link Google Form (tombol cadangan)
-  formEmbed:'https://docs.google.com/forms/d/e/1FAIpQLSdrhOpUJnkiTKtQwFpa8cbzfEE2XQycDXJjG0l_n4rDAPGnSw/viewform?embedded=true', // ✏️ link embed form (yang tampil di halaman)
+  sheetUrl:'TEMPEL_URL_APPS_SCRIPT_KAMU_DI_SINI', // ✏️ tempel URL Web App (/exec) dari Google Apps Script di sini
   branches:[ // ✏️ nama cabang, link Google Maps, dan link embed peta
     {name:'Kopi Kopan',map:'https://maps.app.goo.gl/aLvTrCopnK9W4Mai9',embed:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.6610930414327!2d101.45451639999999!3d0.5086587!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31d5af936a8ed509%3A0x3ae4e824c57fa354!2sKopi%20Kopan!5e0!3m2!1sen!2sid!4v1797309759293!5m2!1sen!2sid'},
     {name:'Kopi Kopan Soetta',map:'https://maps.app.goo.gl/WkjneD37iTe8hL2i9',embed:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.680623977651!2d101.41819919999999!3d0.47601819999999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31d5a91cc8a95235%3A0xa202103067753d6c!2sKopi%20Kopan%20Soetta!5e0!3m2!1sen!2sid!4v1797309782465!5m2!1sen!2sid'}
   ],
   social:[ // ✏️ link tujuan kartu sosial media (langsung klik tanpa barcode)
-    {name:'Instagram',icon:'📸',handle:'@partofkopan',url:'https://q.me-qr.com/p6a83zfh'},
-    {name:'TikTok',icon:'🎵',handle:'@partofkopan',url:'https://q.me-qr.com/2hyp32xe'},
+    {name:'Instagram',icon:'📸',handle:'@partofkopan',url:'https://www.instagram.com/partofkopan/'},
+    {name:'TikTok',icon:'🎵',handle:'@partof.kopan',url:'https://www.tiktok.com/@partof.kopan'},
     {name:'Facebook',icon:'📘',handle:'Part of Kopan',url:'https://q.me-qr.com/avgs37g6'}
   ]
 };
@@ -229,9 +253,48 @@ $('#soc').innerHTML=CONFIG.social.map(s=>`<a href="${s.url}" target="_blank" rel
 
 const h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Jakarta'}).format(new Date())%24,op=h>=9&&h<22;$('#os').className='st '+(op?'o':'c');$('#os').textContent=op?'Buka sekarang':'Tutup · buka lagi 09.00 WIB';
 $('#lg').innerHTML=CONFIG.branches.map(b=>`<div class="lc"><h3>${b.name}</h3><div class="mp"><iframe title="Peta ${b.name}" data-src="${b.embed}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="bt" href="${b.map}" target="_blank" rel="noopener">Buka di Google Maps →</a></div>`).join('');
-function loadMaps(){$$('#lg iframe').forEach(f=>{if(!f.getAttribute('src'))f.src=f.dataset.src});const ff=$('#ff');if(!ff.getAttribute('src'))ff.src=CONFIG.formEmbed}
-document.addEventListener('securitypolicyviolation',e=>{const u=e.blockedURI||'';if(/docs\.google\.com/.test(u)){const w=$('.fw2');if(w&&!w.querySelector('.fb2'))w.innerHTML='<div class="fb2" style="padding:36px">📝 Formulir tidak bisa ditampilkan di halaman pratinjau ini.<br>Pakai tombol di bawah untuk membuka formulir.</div>'}if(/google\.com\/maps/.test(u)){$$('#lg .mp').forEach(m=>{if(!m.querySelector('.fb2'))m.innerHTML='<div class="fb2">📍 Peta tidak bisa ditampilkan di halaman pratinjau ini.<br>Pakai tombol di bawah untuk membuka Google Maps.</div>'})}});
-$('#fl').href=CONFIG.form;$$('[data-gf]').forEach(a=>a.href=CONFIG.gofood);
+function loadMaps(){$$('#lg iframe').forEach(f=>{if(!f.getAttribute('src'))f.src=f.dataset.src})}
+document.addEventListener('securitypolicyviolation',e=>{if(/google\.com\/maps/.test(e.blockedURI||'')){$$('#lg .mp').forEach(m=>{if(!m.querySelector('.fb2'))m.innerHTML='<div class="fb2">📍 Peta tidak bisa ditampilkan di halaman pratinjau ini.<br>Pakai tombol di bawah untuk membuka Google Maps.</div>'})}});
+
+/* Pengiriman Form Kontak ke Google Sheets */
+const fbForm=$('#fb-form');
+if(fbForm){
+  fbForm.onsubmit=async e=>{
+    e.preventDefault();
+    const btn=$('#fbtn'),st=$('#fstatus');
+    btn.disabled=true;
+    btn.textContent='Mengirim...';
+    st.style.color='#EBB938';
+    st.textContent='Sedang mengirim pesan ke Kopan...';
+    
+    const payload={
+      nama:$('#fnama').value.trim(),
+      kontak:$('#fkontak').value.trim(),
+      cabang:$('#fcabang').value,
+      pesan:$('#fpesan').value.trim()
+    };
+
+    try{
+      await fetch(CONFIG.sheetUrl,{
+        method:'POST',
+        mode:'no-cors',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify(payload)
+      });
+      st.style.color='#a9e8b7';
+      st.textContent='✓ Terima kasih! Pesanmu sudah masuk ke catatan kami.';
+      fbForm.reset();
+    }catch(err){
+      st.style.color='#ff8a8a';
+      st.textContent='Gagal mengirim pesan. Coba periksa koneksi internetmu ya.';
+    }finally{
+      btn.disabled=false;
+      btn.textContent='Kirim Pesan →';
+    }
+  };
+}
+
+$$('[data-gf]').forEach(a=>a.href=CONFIG.gofood);
 $$('#home,#about,#product,#contact').forEach(p=>p.append($('#ft').content.cloneNode(true)));
 const TH=['dawn','day','dusk','night'],OR=['🌅','☀️','🌇','🌙'];let ti=0;$('#orb').onclick=()=>{ti=(ti+1)%4;$('#welcome').dataset.t=TH[ti];$('#orb').textContent=OR[ti]};
 (function(){
